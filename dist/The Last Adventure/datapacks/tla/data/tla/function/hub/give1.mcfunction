@@ -1,0 +1,1 @@
+give @s orange_wool[can_place_on={blocks:"minecraft:chiseled_quartz_block"},enchantment_glint_override=true,custom_name={"text": "The Floor Is Lava Wool", "color": "gold", "italic": false},lore=[{"text": "Place it on the monument", "color": "gray"}]]

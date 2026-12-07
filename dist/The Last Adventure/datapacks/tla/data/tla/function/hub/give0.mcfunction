@@ -1,0 +1,1 @@
+give @s blue_wool[can_place_on={blocks:"minecraft:chiseled_quartz_block"},enchantment_glint_override=true,custom_name={"text": "The Dropper Wool", "color": "aqua", "italic": false},lore=[{"text": "Place it on the monument", "color": "gray"}]]

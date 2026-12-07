@@ -1,0 +1,24 @@
+# Local test server: only the start script and icon are tracked.
+# Everything else is Mojang's server files, play saves, logs, player lists,
+# or server.properties (it holds a generated secret).
+server/*
+!server/start.sh
+!server/server-icon.png
+
+# Packaged downloads, rebuilt by zipping the folders in dist/
+dist/*.zip
+
+# Minecraft files that only exist while a world is open
+session.lock
+*.dat_old
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,1 @@
+{"pack": {"description": "The Last Adventure", "min_format": [121, 0], "max_format": [200, 0]}, "filter": {"block": [{"namespace": "minecraft", "path": "advancement/.*"}]}}

@@ -1,0 +1,2 @@
+#!/bin/bash
+cd /tmp/claude-1000/-home-jannis-dev-minecraft-adventure-map/2c5e810b-c1b2-49d4-ae76-0b3967c39ee1/scratchpad/server && exec nice -n 10 /home/jannis/.var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/java/java-runtime-epsilon/bin/java -Xms512M -Xmx2G -jar /tmp/claude-1000/-home-jannis-dev-minecraft-adventure-map/2c5e810b-c1b2-49d4-ae76-0b3967c39ee1/scratchpad/mc/server.jar nogui

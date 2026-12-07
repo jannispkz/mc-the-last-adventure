@@ -1,0 +1,1 @@
+give @s lime_wool[can_place_on={blocks:"minecraft:chiseled_quartz_block"},enchantment_glint_override=true,custom_name={"text": "Find The Button Wool", "color": "green", "italic": false},lore=[{"text": "Place it on the monument", "color": "gray"}]]

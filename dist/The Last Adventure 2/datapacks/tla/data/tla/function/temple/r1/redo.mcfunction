@@ -1,0 +1,10 @@
+execute if score #v g matches 0 run function tla:temple/r1/v0
+execute if score #v g matches 1 run function tla:temple/r1/v1
+execute if score #v g matches 2 run function tla:temple/r1/v2
+execute if score #v g matches 3 run function tla:temple/r1/v3
+execute if score #v g matches 4 run function tla:temple/r1/v4
+execute if score #v g matches 5 run function tla:temple/r1/v5
+execute if score #v g matches 6 run function tla:temple/r1/v6
+execute if score #v g matches 7 run function tla:temple/r1/v7
+execute if score #v g matches 8 run function tla:temple/r1/v8
+execute if score #v g matches 9 run function tla:temple/r1/v9
