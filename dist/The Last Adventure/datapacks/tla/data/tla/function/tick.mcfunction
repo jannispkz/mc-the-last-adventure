@@ -15,3 +15,4 @@ execute if score #run g matches 1 run scoreboard players add #time g 1
 execute if score #st g matches 1.. run scoreboard players add #stt g 1
 scoreboard players add #c g 1
 execute if score #c g matches 20.. run function tla:second
+function tla:egg/tick

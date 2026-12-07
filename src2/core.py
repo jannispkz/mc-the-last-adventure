@@ -20,6 +20,11 @@ def T(text, color="white", **k):
     return json.dumps({"text": text, "color": color, **k})
 
 
+# the prize for beating the map: throw it and a Golden Goose hatches where it lands
+EGG = f"""egg[custom_data={{golden:1b}},enchantment_glint_override=true,custom_name={T("Golden Egg", "gold", italic=False)},lore=[{T("You earned it. Go on, throw it.", "gray")}]]"""
+GEESE = 6                        # more than this many hatched geese and an egg only makes fireworks
+
+
 def title(who, big, sub="", color="white", t=(5, 45, 15)):
     return f"title {who} times {t[0]} {t[1]} {t[2]}\ntitle {who} subtitle {T(sub, 'gray')}\ntitle {who} title {T(big, color, bold=True)}"
 
@@ -54,6 +59,30 @@ def make(p: Pack):
         execute if score #st g matches 1.. run scoreboard players add #stt g 1
         scoreboard players add #c g 1
         execute if score #c g matches 20.. run function {NS}:second
+        function {NS}:egg/tick
+        """)
+    # ------------------------------------------------ the Golden Egg. A thrown egg is gone the moment it lands, so a marker follows it to keep the spot.
+    gold = 'nbt={Item:{components:{"minecraft:custom_data":{golden:1b}}}}'
+    f("egg/tick", f"""
+        execute as @e[type=egg,tag=!gold,{gold}] at @s run function {NS}:egg/thrown
+        execute as @e[type=egg,tag=gold] at @s run tp @e[type=marker,tag=eggm,limit=1,sort=nearest] ~ ~ ~
+        execute as @e[type=marker,tag=eggm] at @s unless entity @e[type=egg,tag=gold,distance=..3] run function {NS}:egg/land
+        """)
+    f("egg/thrown", f"""
+        tag @s add gold
+        summon marker ~ ~ ~ {{Tags:["eggm"]}}
+        execute on origin run tag @s add eggback
+        """)
+    f("egg/land", f"""
+        summon firework_rocket ~ ~1 ~ {{LifeTime:0,FireworksItem:{{id:"minecraft:firework_rocket",components:{{"minecraft:fireworks":{{explosions:[{{shape:"star",colors:[I;16766720,16777215],has_twinkle:true}}]}}}}}}}}
+        particle end_rod ~ ~1 ~ 0.4 0.6 0.4 0.08 40 force
+        playsound entity.chicken.egg master @a ~ ~ ~ 2 0.6
+        kill @e[type=chicken,tag=!pet,tag=!goose,distance=..2]
+        execute store result score #eg g if entity @e[tag=pet]
+        execute if score #eg g matches ..{GEESE-1} run summon chicken ~ ~ ~ {{Tags:["pet"],PersistenceRequired:1b,Glowing:1b,Health:16f,EggLayTime:2000000000,DeathLootTable:"minecraft:empty",CustomName:{T("Golden Goose", "yellow")},attributes:[{{id:"minecraft:scale",base:2}},{{id:"minecraft:max_health",base:16}}]}}
+        give @a[tag=eggback] {EGG}
+        tag @a remove eggback
+        kill @s
         """)
     f("second", f"""
         scoreboard players set #c g 0

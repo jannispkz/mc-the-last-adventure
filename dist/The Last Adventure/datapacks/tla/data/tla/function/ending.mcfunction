@@ -34,5 +34,5 @@ scoreboard players operation #x g = #t8 g
 function tla:clock
 tellraw @a ["",{"text":"  Herobrine: ","color":"red"},{"score":{"name":"#min","objective":"g"},"color":"white"},{"text":" min ","color":"gray"},{"score":{"name":"#sec","objective":"g"},"color":"white"},{"text":" sec","color":"gray"}]
 execute as @a run tellraw @a ["",{"selector":"@s","color":"yellow"},{"text":":  ","color":"gray"},{"score":{"name":"@s","objective":"splat"},"color":"aqua"},{"text":" splats, ","color":"gray"},{"score":{"name":"@s","objective":"fall"},"color":"green"},{"text":" falls, ","color":"gray"},{"score":{"name":"@s","objective":"boom"},"color":"gold"},{"text":" mines, ","color":"gray"},{"score":{"name":"@s","objective":"deaths"},"color":"red"},{"text":" deaths","color":"gray"}]
-give @a egg[enchantment_glint_override=true,custom_name={"text": "Golden Egg", "color": "gold", "italic": false},lore=[{"text": "You earned it.", "color": "gray"}]]
+give @a egg[custom_data={golden:1b},enchantment_glint_override=true,custom_name={"text": "Golden Egg", "color": "gold", "italic": false},lore=[{"text": "You earned it. Go on, throw it.", "color": "gray"}]]
 schedule function tla:fireworks 20t

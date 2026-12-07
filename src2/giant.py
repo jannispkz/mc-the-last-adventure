@@ -411,6 +411,6 @@ def logic(p: Pack):
         function {NS}:clock
         tellraw @a ["",{{"text":"  {n}: ","color":"{c}"}},{{"score":{{"name":"#min","objective":"g"}},"color":"white"}},{{"text":" min ","color":"gray"}},{{"score":{{"name":"#sec","objective":"g"}},"color":"white"}},{{"text":" sec","color":"gray"}}]""" for k, n, c in [(i + 1, s[1], s[2]) for i, s in enumerate(STAGES)] + [(BOSS, "The Giant", "gold"), (HERO, "Herobrine", "red")]) + f"""
         execute as @a run tellraw @a ["",{{"selector":"@s","color":"yellow"}},{{"text":":  ","color":"gray"}},{{"score":{{"name":"@s","objective":"splat"}},"color":"aqua"}},{{"text":" splats, ","color":"gray"}},{{"score":{{"name":"@s","objective":"fall"}},"color":"green"}},{{"text":" falls, ","color":"gray"}},{{"score":{{"name":"@s","objective":"boom"}},"color":"gold"}},{{"text":" mines, ","color":"gray"}},{{"score":{{"name":"@s","objective":"deaths"}},"color":"red"}},{{"text":" deaths","color":"gray"}}]
-        give @a egg[enchantment_glint_override=true,custom_name={T("Golden Egg", "gold", italic=False)},lore=[{T("You earned it.", "gray")}]]
+        give @a {EGG}
         schedule function {NS}:fireworks 20t
         """)
