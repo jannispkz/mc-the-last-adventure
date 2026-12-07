@@ -1,22 +1,2 @@
-execute if score #bt g matches 20 run time set 19100
-execute if score #bt g matches 24 run time set 19320
-execute if score #bt g matches 28 run time set 19540
-execute if score #bt g matches 32 run time set 19760
-execute if score #bt g matches 36 run time set 19980
-execute if score #bt g matches 40 run time set 20200
-execute if score #bt g matches 44 run time set 20420
-execute if score #bt g matches 48 run time set 20640
-execute if score #bt g matches 52 run time set 20860
-execute if score #bt g matches 56 run time set 21080
-execute if score #bt g matches 60 run time set 21300
-execute if score #bt g matches 64 run time set 21520
-execute if score #bt g matches 68 run time set 21740
-execute if score #bt g matches 72 run time set 21960
-execute if score #bt g matches 76 run time set 22180
-execute if score #bt g matches 80 run time set 22400
-execute if score #bt g matches 84 run time set 22620
-execute if score #bt g matches 88 run time set 22840
-execute if score #bt g matches 92 run time set 23060
-execute if score #bt g matches 96 run time set 23280
-execute if score #bt g matches 100 run time set 23500
-execute if score #bt g matches 130.. run function tla:ending
+execute if score #bt g matches 20 run particle explosion_emitter 0 102 2000 8 2 8 0 20 force
+execute if score #bt g matches 130.. run function tla:hero/go

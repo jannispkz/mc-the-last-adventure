@@ -1,5 +1,6 @@
-particle smoke ~ ~0.2 ~ 0.2 0.1 0.2 0.01 2
-execute unless entity @a[scores={s=4},distance=..1.5] facing entity @p[scores={s=4}] feet run tp @s ^ ^ ^0.2 ~ ~
+execute unless entity @a[scores={fin=0},distance=..2.2] facing entity @p[scores={fin=0}] feet rotated ~ 0 run tp @s ^ ^ ^0.17 ~ ~
+execute if score #ph g matches 5 unless entity @a[scores={fin=0},distance=..2.2] facing entity @p[scores={fin=0}] feet rotated ~ 0 run tp @s ^ ^ ^0.23 ~ ~
 scoreboard players operation #q g = #bt g
 scoreboard players operation #q g %= #20 g
-execute if score #q g matches 0 if entity @a[scores={s=4},distance=..2.6] run function tla:boss/hit
+execute if score #q g matches 0 run playsound entity.ravager.step hostile @a ~ ~ ~ 3 0.5
+execute if score #q g matches 10 if entity @a[scores={fin=0},distance=..4.6] run function tla:boss/kick

@@ -1,7 +1,7 @@
 import os,shutil,nbtlib,glob
 from PIL import Image
-S=os.environ['S']; D=os.path.expanduser('~/dev/minecraft-adventure-map/dist'); N='The Last Adventure 2'; W=f'{D}/{N}'
-assert W.endswith('/dist/The Last Adventure 2'); shutil.rmtree(W,ignore_errors=True)
+S=os.environ['S']; D=os.path.expanduser('~/dev/minecraft-adventure-map/dist'); N='The Last Adventure'; W=f'{D}/{N}'
+assert W.endswith('/dist/The Last Adventure'); shutil.rmtree(W,ignore_errors=True)
 shutil.copytree(S+'/server/world',W)
 T=W+'/datapacks/tla/data/tla'
 for p in ['session.lock','level.dat_old','players/data','datapacks/tla/data/tla/function/setup.mcfunction']:

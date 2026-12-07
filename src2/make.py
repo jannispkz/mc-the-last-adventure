@@ -1,5 +1,5 @@
-"""The Last Adventure 2: builds every stage and collects it into one datapack."""
-import core, drop2, bean, sky, temple, arena, maze, giant, hub2
+"""The Last Adventure: builds every stage and collects it into one datapack."""
+import core, drop2, bean, sky, temple, arena, maze, giant, hub2, hero
 from kit import Pack
 
 
@@ -18,4 +18,5 @@ def all_():
     p.vol("maze", maze.build()); maze.logic(p)
     p.vol("boss", giant.build()); giant.logic(p)
     p.vol("hub", hub2.build()); hub2.logic(p)
+    p.vol("hero", hero.build()); hero.logic(p)
     return p

@@ -381,7 +381,6 @@ def logic(p: Pack):
     f("boss/victory", f"""
         scoreboard players set #bs g 3
         scoreboard players set #bt g 0
-        scoreboard players set #run g 2
         execute unless score #t{BOSS} g matches 1.. run scoreboard players operation #t{BOSS} g = #stt g
         bossbar set {NS}:giant visible false
         kill @e[tag=gb,tag=!giant]
@@ -396,9 +395,10 @@ def logic(p: Pack):
         """)
     f("boss/outro", f"""
         execute if score #bt g matches 20 run particle explosion_emitter {X0} {Y0+2} {Z0} 8 2 8 0 20 force
-        execute if score #bt g matches 130.. run function {NS}:ending
+        execute if score #bt g matches 130.. run function {NS}:hero/go
         """)
     f("ending", f"""
+        execute if score #st g matches {HERO} unless score #t{HERO} g matches 1.. run function {NS}:hero/time
         function {NS}:leave
         scoreboard players set #end g 0
         execute as @a at @s run playsound minecraft:music_disc.wait record @s ~ ~ ~ 0.6 1 1
@@ -406,10 +406,10 @@ def logic(p: Pack):
         tellraw @a {T(" ")}
         scoreboard players operation #x g = #time g
         function {NS}:clock
-        tellraw @a ["",{{"text":"THE LAST ADVENTURE 2 ","color":"gold","bold":true}},{{"text":"finished in ","color":"gray"}},{{"score":{{"name":"#min","objective":"g"}},"color":"yellow"}},{{"text":" min ","color":"gray"}},{{"score":{{"name":"#sec","objective":"g"}},"color":"yellow"}},{{"text":" sec","color":"gray"}}]
+        tellraw @a ["",{{"text":"THE LAST ADVENTURE ","color":"gold","bold":true}},{{"text":"finished in ","color":"gray"}},{{"score":{{"name":"#min","objective":"g"}},"color":"yellow"}},{{"text":" min ","color":"gray"}},{{"score":{{"name":"#sec","objective":"g"}},"color":"yellow"}},{{"text":" sec","color":"gray"}}]
         """ + "\n".join(f"""scoreboard players operation #x g = #t{k} g
         function {NS}:clock
-        tellraw @a ["",{{"text":"  {n}: ","color":"{c}"}},{{"score":{{"name":"#min","objective":"g"}},"color":"white"}},{{"text":" min ","color":"gray"}},{{"score":{{"name":"#sec","objective":"g"}},"color":"white"}},{{"text":" sec","color":"gray"}}]""" for k, n, c in [(i + 1, s[1], s[2]) for i, s in enumerate(STAGES)] + [(BOSS, "The Giant", "gold")]) + f"""
+        tellraw @a ["",{{"text":"  {n}: ","color":"{c}"}},{{"score":{{"name":"#min","objective":"g"}},"color":"white"}},{{"text":" min ","color":"gray"}},{{"score":{{"name":"#sec","objective":"g"}},"color":"white"}},{{"text":" sec","color":"gray"}}]""" for k, n, c in [(i + 1, s[1], s[2]) for i, s in enumerate(STAGES)] + [(BOSS, "The Giant", "gold"), (HERO, "Herobrine", "red")]) + f"""
         execute as @a run tellraw @a ["",{{"selector":"@s","color":"yellow"}},{{"text":":  ","color":"gray"}},{{"score":{{"name":"@s","objective":"splat"}},"color":"aqua"}},{{"text":" splats, ","color":"gray"}},{{"score":{{"name":"@s","objective":"fall"}},"color":"green"}},{{"text":" falls, ","color":"gray"}},{{"score":{{"name":"@s","objective":"boom"}},"color":"gold"}},{{"text":" mines, ","color":"gray"}},{{"score":{{"name":"@s","objective":"deaths"}},"color":"red"}},{{"text":" deaths","color":"gray"}}]
         give @a egg[enchantment_glint_override=true,custom_name={T("Golden Egg", "gold", italic=False)},lore=[{T("You earned it.", "gray")}]]
         schedule function {NS}:fireworks 20t

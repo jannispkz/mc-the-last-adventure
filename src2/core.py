@@ -9,6 +9,7 @@ STAGES = [("dropper", "The Dropper", "aqua", "Eight drops. Everybody has to land
           ("arena", "The Colosseum", "red", "Eight waves. Watch each other's back.", "pigstep"),
           ("maze", "The Labyrinth", "dark_purple", "Eight pages. Do not turn around.", "13")]
 BOSS = len(STAGES) + 1
+HERO = BOSS + 1                  # the true final boss, right after the Giant falls
 
 
 def P(a):
@@ -48,6 +49,7 @@ def make(p: Pack):
         execute if score #st g matches 0 run function {NS}:hub/tick
         """ + "\n".join(f"execute if score #st g matches {k+1} run function {NS}:{s[0]}/tick" for k, s in enumerate(STAGES)) + f"""
         execute if score #st g matches {BOSS} run function {NS}:boss/tick
+        execute if score #st g matches {HERO} run function {NS}:hero/tick
         execute if score #run g matches 1 run scoreboard players add #time g 1
         execute if score #st g matches 1.. run scoreboard players add #stt g 1
         scoreboard players add #c g 1
@@ -55,7 +57,7 @@ def make(p: Pack):
         """)
     f("second", f"""
         scoreboard players set #c g 0
-        execute unless score #st g matches 5 unless score #st g matches {BOSS} run effect give @a saturation 5 0 true
+        execute unless score #st g matches 5 unless score #st g matches {BOSS}..{HERO} run effect give @a saturation 5 0 true
         execute if score #st g matches 0..1 run effect give @a resistance 5 4 true
         execute if score #st g matches 3..4 run effect give @a resistance 5 4 true
         execute if score #st g matches 6 run effect give @a resistance 5 4 true
@@ -73,6 +75,7 @@ def make(p: Pack):
         execute if score #st g matches 0 run function {NS}:hub/put
         """ + "\n".join(f"execute if score #st g matches {k+1} run function {NS}:{s[0]}/put" for k, s in enumerate(STAGES)) + f"""
         execute if score #st g matches {BOSS} run function {NS}:boss/put
+        execute if score #st g matches {HERO} run function {NS}:hero/put
         execute at @s run function {NS}:apart
         """)
     f("new", "\n".join(f"scoreboard players set @s {o} 0" for o in ("splat", "fall", "boom", "deaths", "hub")) + "\n" + f"""
@@ -108,6 +111,7 @@ def make(p: Pack):
         """)
     f("leave", "\n".join(f"execute if score #st g matches {k+1} run function {NS}:{s[0]}/stop" for k, s in enumerate(STAGES)) + f"""
         execute if score #st g matches {BOSS} run function {NS}:boss/stop
+        execute if score #st g matches {HERO} run function {NS}:hero/stop
         scoreboard players set #st g 0
         execute as @a run function {NS}:sync
         """)

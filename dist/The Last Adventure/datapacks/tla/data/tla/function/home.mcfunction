@@ -1,3 +1,4 @@
-scoreboard players set @s hub 0
-execute if score @s s matches 4 run clear @s
-function tla:tohub
+scoreboard players set @a hub 0
+execute if score #st g matches 0 run return 0
+tellraw @a ["",{"selector":"@s","color":"yellow"},{"text":" called everybody back to the village.","color":"gray"}]
+function tla:leave

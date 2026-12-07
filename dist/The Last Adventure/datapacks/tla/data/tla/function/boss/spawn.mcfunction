@@ -1,20 +1,15 @@
-scoreboard players set #bs g 2
-scoreboard players set #bt g 0
-scoreboard players set #gone g 0
-scoreboard players set #half g 0
-execute store result score #max g if entity @a[scores={s=4}]
-scoreboard players set #k g 160
-scoreboard players operation #max g *= #k g
-scoreboard players add #max g 220
-summon mannequin 0.5 101 1992.5 {Tags:["hero","tlaboss"],NoGravity:1b,immovable:1b,profile:{properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6IHsiU0tJTiI6IHsidXJsIjogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmM2NWVkMjgyOWM4M2UxMTlhODBkZmIyMjIxNjQ0M2U4NzhlZjEwNjQ5YzRhMzU0Zjc0YmY0NWFkMDZiYzFhNyJ9fX0="}]},hide_description:1b,CustomName:{"text": "Herobrine", "color": "white"},attributes:[{id:"minecraft:name_tag_distance",base:0}],equipment:{mainhand:{id:"minecraft:diamond_pickaxe",count:1}}}
-execute store result storage tla:boss max int 1 run scoreboard players get #max g
+kill @e[tag=gb]
+execute store result score #n g if entity @a
+execute if score #n g matches 3.. run scoreboard players set #n g 2
+scoreboard players set #max g 287
+scoreboard players operation #max g *= #n g
+scoreboard players add #max g 300
 scoreboard players operation #cap g = #max g
 scoreboard players add #cap g 150
+summon giant 0.5 100 1963.5 {Tags:["giant","gb"],PersistenceRequired:1b,NoGravity:1b,Silent:1b,Invulnerable:1b,DeathLootTable:"minecraft:empty",attributes:[{id:"minecraft:knockback_resistance",base:1}],equipment:{head:{id:"minecraft:golden_helmet",count:1}}}
+effect give @e[tag=giant] resistance infinite 1 true
 execute store result storage tla:boss cap int 1 run scoreboard players get #cap g
+execute store result storage tla:boss max int 1 run scoreboard players get #max g
 function tla:boss/hp with storage tla:boss
-bossbar set tla:hero players @a[scores={s=4}]
-bossbar set tla:hero visible true
-execute as @a[scores={s=4}] at @s run playsound minecraft:music_disc.pigstep record @s ~ ~ ~ 0.6 1 1
-playsound entity.lightning_bolt.thunder master @a[scores={s=4}] 0 100 2000 4 1 1
-scoreboard players operation #max0 g = #max g
-scoreboard players operation #max0 g /= #2 g
+bossbar set tla:giant players @a
+bossbar set tla:giant visible true

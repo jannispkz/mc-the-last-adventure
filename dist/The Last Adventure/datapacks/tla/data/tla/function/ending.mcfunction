@@ -1,19 +1,38 @@
-scoreboard players set #bs g 0
+execute if score #st g matches 8 unless score #t8 g matches 1.. run function tla:hero/time
+function tla:leave
 scoreboard players set #end g 0
-time set 23600
-clear @a[scores={s=4}]
-execute as @a[scores={s=4}] run function tla:tohub
 execute as @a at @s run playsound minecraft:music_disc.wait record @s ~ ~ ~ 0.6 1 1
-scoreboard players operation #min g = #time g
-scoreboard players operation #min g /= #20 g
-scoreboard players operation #sec g = #min g
-scoreboard players operation #min g /= #60 g
-scoreboard players operation #sec g %= #60 g
 title @a times 10 90 30
 title @a subtitle {"text": "Thanks for playing", "color": "gray"}
 title @a title {"text": "You beat the map!", "color": "gold", "bold": true}
 tellraw @a {"text": " ", "color": "white"}
+scoreboard players operation #x g = #time g
+function tla:clock
 tellraw @a ["",{"text":"THE LAST ADVENTURE ","color":"gold","bold":true},{"text":"finished in ","color":"gray"},{"score":{"name":"#min","objective":"g"},"color":"yellow"},{"text":" min ","color":"gray"},{"score":{"name":"#sec","objective":"g"},"color":"yellow"},{"text":" sec","color":"gray"}]
-execute as @a run tellraw @a ["",{"selector":"@s","color":"yellow"},{"text":":  ","color":"gray"},{"score":{"name":"@s","objective":"splat"},"color":"aqua"},{"text":" splats, ","color":"gray"},{"score":{"name":"@s","objective":"bath"},"color":"gold"},{"text":" lava baths, ","color":"gray"},{"score":{"name":"@s","objective":"deaths"},"color":"red"},{"text":" deaths","color":"gray"}]
-tellraw @a {"text": "All doors stay open if you want a rematch.", "color": "gray", "italic": true}
+scoreboard players operation #x g = #t1 g
+function tla:clock
+tellraw @a ["",{"text":"  The Dropper: ","color":"aqua"},{"score":{"name":"#min","objective":"g"},"color":"white"},{"text":" min ","color":"gray"},{"score":{"name":"#sec","objective":"g"},"color":"white"},{"text":" sec","color":"gray"}]
+scoreboard players operation #x g = #t2 g
+function tla:clock
+tellraw @a ["",{"text":"  SkyBlock: ","color":"green"},{"score":{"name":"#min","objective":"g"},"color":"white"},{"text":" min ","color":"gray"},{"score":{"name":"#sec","objective":"g"},"color":"white"},{"text":" sec","color":"gray"}]
+scoreboard players operation #x g = #t3 g
+function tla:clock
+tellraw @a ["",{"text":"  The Beanstalk: ","color":"dark_green"},{"score":{"name":"#min","objective":"g"},"color":"white"},{"text":" min ","color":"gray"},{"score":{"name":"#sec","objective":"g"},"color":"white"},{"text":" sec","color":"gray"}]
+scoreboard players operation #x g = #t4 g
+function tla:clock
+tellraw @a ["",{"text":"  The Temple: ","color":"gold"},{"score":{"name":"#min","objective":"g"},"color":"white"},{"text":" min ","color":"gray"},{"score":{"name":"#sec","objective":"g"},"color":"white"},{"text":" sec","color":"gray"}]
+scoreboard players operation #x g = #t5 g
+function tla:clock
+tellraw @a ["",{"text":"  The Colosseum: ","color":"red"},{"score":{"name":"#min","objective":"g"},"color":"white"},{"text":" min ","color":"gray"},{"score":{"name":"#sec","objective":"g"},"color":"white"},{"text":" sec","color":"gray"}]
+scoreboard players operation #x g = #t6 g
+function tla:clock
+tellraw @a ["",{"text":"  The Labyrinth: ","color":"dark_purple"},{"score":{"name":"#min","objective":"g"},"color":"white"},{"text":" min ","color":"gray"},{"score":{"name":"#sec","objective":"g"},"color":"white"},{"text":" sec","color":"gray"}]
+scoreboard players operation #x g = #t7 g
+function tla:clock
+tellraw @a ["",{"text":"  The Giant: ","color":"gold"},{"score":{"name":"#min","objective":"g"},"color":"white"},{"text":" min ","color":"gray"},{"score":{"name":"#sec","objective":"g"},"color":"white"},{"text":" sec","color":"gray"}]
+scoreboard players operation #x g = #t8 g
+function tla:clock
+tellraw @a ["",{"text":"  Herobrine: ","color":"red"},{"score":{"name":"#min","objective":"g"},"color":"white"},{"text":" min ","color":"gray"},{"score":{"name":"#sec","objective":"g"},"color":"white"},{"text":" sec","color":"gray"}]
+execute as @a run tellraw @a ["",{"selector":"@s","color":"yellow"},{"text":":  ","color":"gray"},{"score":{"name":"@s","objective":"splat"},"color":"aqua"},{"text":" splats, ","color":"gray"},{"score":{"name":"@s","objective":"fall"},"color":"green"},{"text":" falls, ","color":"gray"},{"score":{"name":"@s","objective":"boom"},"color":"gold"},{"text":" mines, ","color":"gray"},{"score":{"name":"@s","objective":"deaths"},"color":"red"},{"text":" deaths","color":"gray"}]
+give @a egg[enchantment_glint_override=true,custom_name={"text": "Golden Egg", "color": "gold", "italic": false},lore=[{"text": "You earned it.", "color": "gray"}]]
 schedule function tla:fireworks 20t

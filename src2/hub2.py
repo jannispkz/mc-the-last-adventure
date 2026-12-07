@@ -110,7 +110,7 @@ def logic(p: Pack):
         execute in overworld run tp @s {P(SPAWN)} 0
         execute in overworld run spawnpoint @s 0 {CY} 27 180 0
         execute if score #run g matches 1.. run return 0
-        {title("@s", "The Last Adventure 2", "The Giant", "gold", (10, 70, 20))}
+        {title("@s", "The Last Adventure", "The Giant", "gold", (10, 70, 20))}
         execute at @s run playsound minecraft:music_disc.cat record @s ~ ~ ~ 0.5 1 1
         """)
     doors = ""
