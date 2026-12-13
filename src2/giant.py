@@ -178,22 +178,34 @@ def logic(p: Pack):
         effect give @s resistance 3 4 true
         title @s actionbar {T("Back in the fight!", "green")}
         """)
+    # one round, 410 ticks: he chases, jumps, chases and throws, jumps. After each landing he stands dizzy for 60 ticks, the opening to hit him.
     f("boss/p_fight", f"""
         scoreboard players operation #p g = #bt g
-        scoreboard players set #k g 320
+        scoreboard players set #k g 410
         scoreboard players operation #p g %= #k g
         execute if score #p g matches 0..99 as @e[tag=giant] at @s run function {NS}:boss/chase
         execute if score #p g matches 100 run function {NS}:boss/aim
         execute if score #p g matches 101..134 as @e[tag=giant] at @s run function {NS}:boss/leap
-        execute if score #p g matches 150..219 as @e[tag=giant] at @s run function {NS}:boss/chase
-        execute if score #p g matches 160 run function {NS}:boss/throw
-        execute if score #p g matches 180 run function {NS}:boss/throw
-        execute if score #p g matches 200 run function {NS}:boss/throw
-        execute if score #p g matches 220 run function {NS}:boss/call
-        execute if score #p g matches 221..235 as @e[tag=giant] at @s run function {NS}:boss/chase
-        execute if score #p g matches 236 run function {NS}:boss/aim
-        execute if score #p g matches 237..270 as @e[tag=giant] at @s run function {NS}:boss/leap
-        execute if score #p g matches 285..319 as @e[tag=giant] at @s run function {NS}:boss/chase
+        execute if score #p g matches 135..194 as @e[tag=giant] at @s run function {NS}:boss/dizzy
+        execute if score #p g matches 195..264 as @e[tag=giant] at @s run function {NS}:boss/chase
+        execute if score #p g matches 205 run function {NS}:boss/throw
+        execute if score #p g matches 225 run function {NS}:boss/throw
+        execute if score #p g matches 245 run function {NS}:boss/throw
+        execute if score #p g matches 265 run function {NS}:boss/call
+        execute if score #p g matches 266..280 as @e[tag=giant] at @s run function {NS}:boss/chase
+        execute if score #p g matches 281 run function {NS}:boss/aim
+        execute if score #p g matches 282..315 as @e[tag=giant] at @s run function {NS}:boss/leap
+        execute if score #p g matches 316..375 as @e[tag=giant] at @s run function {NS}:boss/dizzy
+        execute if score #p g matches 376..409 as @e[tag=giant] at @s run function {NS}:boss/chase
+        """)
+    f("boss/dizzy", f"""
+        particle crit ~ ~12.5 ~ 1.6 0.2 1.6 0.1 4 force
+        execute if score #p g matches 150 run function {NS}:boss/open
+        execute if score #p g matches 331 run function {NS}:boss/open
+        """)
+    f("boss/open", f"""
+        playsound entity.ravager.stunned hostile @a ~ ~ ~ 4 0.6
+        title @a[scores={{fin=0}}] actionbar {T("He is dizzy! Hit him now!", "green")}
         """)
     f("boss/chase", f"""
         execute unless entity @a[scores={{fin=0}},distance=..2.2] facing entity {near} feet rotated ~ 0 run tp @s ^ ^ ^0.17 ~ ~
@@ -279,12 +291,26 @@ def logic(p: Pack):
         kill @e[tag=rockd,distance=..4]
         kill @s
         """)
+    # at most 2 troops per player in the fight, and never more than 6
     f("boss/call", f"""
+        execute store result score #kc g if entity @a[scores={{fin=0}}]
+        scoreboard players operation #kc g *= #2 g
+        execute if score #kc g matches 7.. run scoreboard players set #kc g 6
         execute store result score #m g if entity @e[tag=kid]
-        execute if score #m g matches 6.. run return 0
+        execute if score #m g >= #kc g run return 0
         playsound entity.zombie.ambient hostile @a {X0} {Y0} {Z0} 5 0.5 1
-        execute as @a[scores={{fin=0}}] at @s run summon zombie ~ {Y0} {Z0-24} {{Tags:["kid","gb"],IsBaby:1b,PersistenceRequired:1b,CustomName:{T("Giant Baby", "gold")},attributes:[{{id:"minecraft:scale",base:2.2}},{{id:"minecraft:follow_range",base:60}}],equipment:{{head:{{id:"minecraft:golden_helmet",count:1}}}}}}
-        execute if score #ph g matches 3.. as @a[scores={{fin=0}}] run summon skeleton {X0+6} {Y0} {Z0-24} {{Tags:["kid","gb"],PersistenceRequired:1b,attributes:[{{id:"minecraft:follow_range",base:60}}],equipment:{{head:{{id:"minecraft:golden_helmet",count:1}},mainhand:{{id:"minecraft:bow",count:1}}}}}}
+        execute as @a[scores={{fin=0}}] at @s run function {NS}:boss/baby
+        execute if score #ph g matches 3.. as @a[scores={{fin=0}}] run function {NS}:boss/archer
+        """)
+    f("boss/baby", f"""
+        execute store result score #m g if entity @e[tag=kid]
+        execute if score #m g >= #kc g run return 0
+        summon zombie ~ {Y0} {Z0-24} {{Tags:["kid","gb"],IsBaby:1b,PersistenceRequired:1b,CustomName:{T("Giant Baby", "gold")},attributes:[{{id:"minecraft:scale",base:2.2}},{{id:"minecraft:follow_range",base:60}}],equipment:{{head:{{id:"minecraft:golden_helmet",count:1}}}}}}
+        """)
+    f("boss/archer", f"""
+        execute store result score #m g if entity @e[tag=kid]
+        execute if score #m g >= #kc g run return 0
+        summon skeleton {X0+6} {Y0} {Z0-24} {{Tags:["kid","gb"],PersistenceRequired:1b,attributes:[{{id:"minecraft:follow_range",base:60}}],equipment:{{head:{{id:"minecraft:golden_helmet",count:1}},mainhand:{{id:"minecraft:bow",count:1}}}}}}
         """)
     f("boss/geese", f"""
         scoreboard players add #ph g 1
@@ -302,7 +328,7 @@ def logic(p: Pack):
         execute at @e[tag=goose] run particle end_rod ~ ~2 ~ 0.4 0.6 0.4 0.02 2 force
         execute as @e[tag=giant] at @s facing entity {near} feet rotated ~ 0 run tp @s ~ ~ ~ ~ ~
         scoreboard players operation #q g = #bt g
-        scoreboard players set #k g 36
+        scoreboard players set #k g 60
         scoreboard players operation #q g %= #k g
         execute if score #q g matches 0 run function {NS}:boss/throw
         execute if score #bt g matches 100 run function {NS}:boss/call
@@ -319,6 +345,7 @@ def logic(p: Pack):
     f("boss/freed", f"""
         scoreboard players add #ph g 1
         scoreboard players set #bt g 0
+        kill @e[tag=kid]
         data merge entity @e[tag=giant,limit=1] {{Invulnerable:0b}}
         playsound entity.ravager.stunned master @a {X0} {Y0} {Z0} 10 0.5 1
         title @a times 5 40 15

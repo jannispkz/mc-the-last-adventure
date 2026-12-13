@@ -39,7 +39,7 @@ def make(p: Pack):
     p.files["minecraft/tags/function/tick.json"] = {"values": [f"{NS}:tick"]}
     f("load", "\n".join(f"scoreboard objectives add {o} {c}" for o, c in [
         ("g", "dummy"), ("st", "dummy"), ("fin", "dummy"), ("fail", "dummy"), ("cp", "dummy"), ("rt", "dummy"), ("splat", "dummy"),
-        ("fall", "dummy"), ("boom", "dummy"), ("dead", "deathCount"), ("deaths", "dummy"), ("hub", "trigger"), ("lava", "trigger")]) + "\n" +
+        ("fall", "dummy"), ("boom", "dummy"), ("dead", "deathCount"), ("deaths", "dummy"), ("hub", "trigger"), ("lava", "trigger"), ("boss", "trigger")]) + "\n" +
       "\n".join(f"scoreboard players set #{n} g {n}" for n in (2, 3, 4, 5, 10, 20, 60, 100)) + "\ndifficulty normal\n" +
       "\n".join(f"gamerule {r}" for r in [
         "fall_damage false", "keep_inventory true", "immediate_respawn true", "pvp false", "spawn_mobs false", "advance_time false",
@@ -51,6 +51,8 @@ def make(p: Pack):
         execute as @a unless score @s st = #st g run function {NS}:sync
         scoreboard players enable @a hub
         execute as @a[scores={{hub=1..}}] run function {NS}:home
+        scoreboard players enable @a boss
+        execute as @a[scores={{boss=1..}}] run function {NS}:skip
         execute if score #st g matches 0 run function {NS}:hub/tick
         """ + "\n".join(f"execute if score #st g matches {k+1} run function {NS}:{s[0]}/tick" for k, s in enumerate(STAGES)) + f"""
         execute if score #st g matches {BOSS} run function {NS}:boss/tick
@@ -137,6 +139,16 @@ def make(p: Pack):
         execute if score #st g matches 0 run return 0
         tellraw @a ["",{{"selector":"@s","color":"yellow"}},{{"text":" called everybody back to the village.","color":"gray"}}]
         function {NS}:leave
+        """)
+    # "/trigger boss" takes the party straight to the Giant. It works without cheats, for players who come back just for the bosses.
+    f("skip", f"""
+        scoreboard players set @a boss 0
+        execute if score #st g matches {BOSS}.. run return 0
+        tellraw @a ["",{{"selector":"@s","color":"yellow"}},{{"text":" took everybody straight to the Giant.","color":"gray"}}]
+        execute if score #st g matches 1.. run function {NS}:leave
+        scoreboard players set #bell g 0
+        scoreboard players set #run g 1
+        function {NS}:boss/go
         """)
     f("leave", "\n".join(f"execute if score #st g matches {k+1} run function {NS}:{s[0]}/stop" for k, s in enumerate(STAGES)) + f"""
         execute if score #st g matches {BOSS} run function {NS}:boss/stop

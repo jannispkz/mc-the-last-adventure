@@ -11,6 +11,7 @@ scoreboard objectives add dead deathCount
 scoreboard objectives add deaths dummy
 scoreboard objectives add hub trigger
 scoreboard objectives add lava trigger
+scoreboard objectives add boss trigger
 scoreboard players set #2 g 2
 scoreboard players set #3 g 3
 scoreboard players set #4 g 4

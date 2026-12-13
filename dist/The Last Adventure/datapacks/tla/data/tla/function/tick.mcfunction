@@ -2,6 +2,8 @@ execute unless entity @a run return 0
 execute as @a unless score @s st = #st g run function tla:sync
 scoreboard players enable @a hub
 execute as @a[scores={hub=1..}] run function tla:home
+scoreboard players enable @a boss
+execute as @a[scores={boss=1..}] run function tla:skip
 execute if score #st g matches 0 run function tla:hub/tick
 execute if score #st g matches 1 run function tla:dropper/tick
 execute if score #st g matches 2 run function tla:sky/tick

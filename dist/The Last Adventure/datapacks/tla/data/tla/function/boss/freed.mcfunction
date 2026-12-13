@@ -1,5 +1,6 @@
 scoreboard players add #ph g 1
 scoreboard players set #bt g 0
+kill @e[tag=kid]
 data merge entity @e[tag=giant,limit=1] {Invulnerable:0b}
 playsound entity.ravager.stunned master @a 0 100 2000 10 0.5 1
 title @a times 5 40 15
